@@ -94,8 +94,8 @@ export class Joystick extends EventDispatcher {
 
 			const lastX = this._x;
 			const lastY = this._y;
-			const offsetX = ( _event.clientX - window.pageXOffset - this._elRect.left );
-			const offsetY = ( _event.clientY - window.pageYOffset - this._elRect.top );
+			const offsetX = ( _event.clientX - this._elRect.left );
+			const offsetY = ( _event.clientY - this._elRect.top );
 			computePosition( offsetX, offsetY );
 
 			// position is not changed. the event should be caused by another finger.
@@ -152,8 +152,8 @@ export class Joystick extends EventDispatcher {
 
 			this._elRect = this.domElement.getBoundingClientRect();
 			this._isActive = true;
-			const offsetX = ( _event.clientX - window.pageXOffset - this._elRect.left );
-			const offsetY = ( _event.clientY - window.pageYOffset - this._elRect.top );
+			const offsetX = ( _event.clientX - this._elRect.left );
+			const offsetY = ( _event.clientY - this._elRect.top );
 			computePosition( offsetX, offsetY );
 			this._update();
 
